@@ -3,10 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .error {
+            color: red;
+        }
+    </style>
     <title>Document</title>
 </head>
 <body>
-    
 
 
 
@@ -117,6 +121,53 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $success .= "Total Cost: $" . number_format($subtotal, 2);
     }
 }
+
 ?>
+<h1> EVENT REGISTRATION PORTAL </h1>
+
+<p> <span class="error">*:Required</span></p>
+<form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"])?>" method="post">
+
+
+<label for="fullname">fullname</label>
+<input type="text"  name="fullname" value="<?php echo $name ?>">
+<p><span class="error"><?php echo $nameErr ?></span></p>
+
+
+<label for="email">email</label>
+<input type="text" name= email value="<?php echo $email ?>"> <br>
+<p><span class="error"><?php echo $emailErr ?></span></p>
+
+
+<label for="tickets type"></label>
+General ($75) <input type="radio" name= "ticket_type" <?php if($ticketType == "General") echo "checked" ?>>
+VIP ($120) <input type="radio" name= "ticketType" <?php if($ticketType == "General") echo "checked" ?>>
+STUDENTS ($50) <input type="radio" name= "ticket_type" <?php if($ticketType == "General") echo "checked" ?>>
+<p><span class="error"><?php echo $ticketErr ?> </span></p> <br>
+
+
+<label for="number of tickets">number of tickets</label>
+<input type="number" name="quantity" value= "<?php echo $requestedTickets ?>">
+<p><span><input class ="error"><?php echo $qtyErr ?></p></span>
+
+
+<label for="Promo code">promo code</label>
+<input type="text" name="coupon" value = <?php echo $coupon ?>>
+<p><span class="error"><?php $couponWarning ?></span></p>
+
+
+<input type="submit" name="submit" value= "calculate order">
+<?php
+echo "<h2>Your Input:<?h2>";
+echo $name;
+echo "<br>";
+echo $email ;
+echo "<br>";
+echo $price ;
+echo "<br>";
+echo $requestedTickets;
+?>
+
+</form>
 </body>
-</html>
+</html> 
